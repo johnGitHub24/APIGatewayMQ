@@ -9,6 +9,9 @@ server:
   port: ${SERVER_PORT:8081}
 
 spring:
+  # 機密＝.env（EOS security.md §機密與 .env SOP）：雙層支援模組工作目錄 bootRun；OS 環境變數優先於 .env
+  config:
+    import: optional:file:./.env[.properties],optional:file:../.env[.properties]
   application:
     name: trading-engine
   profiles:

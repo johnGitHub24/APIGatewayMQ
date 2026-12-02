@@ -11,6 +11,7 @@
 - IntelliJ 本機：預設 `local`（H2，無需 Docker）；全棧見 `docker-compose` + `SPRING_PROFILES_ACTIVE=docker`（可選）
 - 驗證入口：`.\scripts\check.ps1`（`gradlew check`，unit + integration）
 - Pure 啟動：`.\gradlew.bat :gateway:bootRun`（Engine：`:engine:bootRun`）
+- **機密＝`.env`：** `env.example`（進 git）＋`scripts/init-env.ps1`；`bootRun` 依賴 `initEnv` 自動產生；`application-docker.yml` 與 `docker-compose.yml` 無字面密碼預設；測試以 Gradle `testEnv` 注入假值（EOS `security.md` §機密與 `.env` SOP）
 - Docs standard：`knowledge/documentation.md`
 
 ## 本專案專屬

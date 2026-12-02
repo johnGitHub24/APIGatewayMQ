@@ -23,7 +23,8 @@ services:
     environment:
       POSTGRES_DB: trading
       POSTGRES_USER: trading
-      POSTGRES_PASSWORD: trading
+      # A 級機密：密碼來自同目錄 .env（.\scripts\init-env.ps1 產生）；缺值直接報錯，不用字面預設
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?請先執行 .\scripts\init-env.ps1 產生 .env}
     ports:
       # 左邊是本機 port，右邊是容器內 port
       # 用 5433 避免與你本機既有 PostgreSQL 5432 衝突
@@ -112,7 +113,7 @@ services:
       # 容器內連資料庫：用服務名 postgres + 容器埠 5432
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/trading
       SPRING_DATASOURCE_USERNAME: trading
-      SPRING_DATASOURCE_PASSWORD: trading
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:?請先執行 .\scripts\init-env.ps1 產生 .env}
       # 容器內 Kafka 請用 kafka:29092，不是 localhost:9092
       KAFKA_BOOTSTRAP_SERVERS: kafka:29092
       KAFKA_CONSUMER_GROUP_ID: trading-engine
@@ -138,7 +139,7 @@ services:
       SERVER_PORT: 8081
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/trading
       SPRING_DATASOURCE_USERNAME: trading
-      SPRING_DATASOURCE_PASSWORD: trading
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:?請先執行 .\scripts\init-env.ps1 產生 .env}
       KAFKA_BOOTSTRAP_SERVERS: kafka:29092
       KAFKA_CONSUMER_GROUP_ID: trading-engine
       HOSTNAME: engine-2
@@ -195,9 +196,9 @@ services:
     ports:
       - "3000:3000"
     environment:
-      # 教學環境預設帳密，正式環境請改掉
+      # 密碼來自同目錄 .env（.\scripts\init-env.ps1 產生）；缺值直接報錯，不用字面預設
       GF_SECURITY_ADMIN_USER: admin
-      GF_SECURITY_ADMIN_PASSWORD: admin
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?請先執行 .\scripts\init-env.ps1 產生 .env}
     depends_on:
       - prometheus
 

@@ -13,7 +13,8 @@ spring:
   datasource:
     url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5433/trading}
     username: ${SPRING_DATASOURCE_USERNAME:trading}
-    password: ${SPRING_DATASOURCE_PASSWORD:trading}
+    # A 級機密：PostgreSQL 密碼來自 .env 的 POSTGRES_PASSWORD（與 docker-compose 共用；無預設，缺值 fail-fast）
+    password: ${POSTGRES_PASSWORD}
     driver-class-name: org.postgresql.Driver
   jpa:
     hibernate:
